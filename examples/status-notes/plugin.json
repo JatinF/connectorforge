@@ -1,0 +1,19 @@
+{
+  "plugin_id": "status-notes",
+  "connector_key": "status-notes",
+  "name": "Status Notes",
+  "summary": "Read synthetic status notes for the caller org.",
+  "category": "Notes",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "list_notes",
+      "description": "List status notes in the caller org.",
+      "scopes": [
+        "notes.read"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  ]
+}

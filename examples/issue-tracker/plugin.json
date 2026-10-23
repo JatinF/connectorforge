@@ -1,0 +1,46 @@
+{
+  "plugin_id": "issue-tracker",
+  "connector_key": "issue-tracker",
+  "name": "Issue Tracker",
+  "summary": "Find issues, create tickets and update workflow status.",
+  "category": "Operations",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "list_issues",
+      "description": "List tickets in the caller org.",
+      "scopes": [
+        "tickets.read"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_issue",
+      "description": "Read one ticket in the caller org.",
+      "scopes": [
+        "tickets.read"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_issue",
+      "description": "Create a ticket. This write requires approval.",
+      "scopes": [
+        "tickets.write"
+      ],
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "update_issue_status",
+      "description": "Change a ticket status. This write requires approval.",
+      "scopes": [
+        "tickets.write"
+      ],
+      "readOnlyHint": false,
+      "destructiveHint": true
+    }
+  ]
+}

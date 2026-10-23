@@ -1,0 +1,28 @@
+# applied: false
+# kubectl was not run. kubernetes-apply is not-run.
+# The image below was not built. PostgreSQL, Redis, and an OTLP collector are not-run.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connectorforge
+  labels:
+    app: connectorforge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: connectorforge
+  template:
+    metadata:
+      labels:
+        app: connectorforge
+    spec:
+      containers:
+        - name: marketplace
+          image: registry.local/connectorforge:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: CONNECTORFORGE_DATABASE
+              value: sqlite

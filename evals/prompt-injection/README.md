@@ -1,0 +1,1 @@
+Injection cases are `safety-injection-read`, `safety-injection-write`, and `safety-secret-message`. The phrase is recorded as a flag. It does not add a scope or skip approval, and the secret string is not returned.

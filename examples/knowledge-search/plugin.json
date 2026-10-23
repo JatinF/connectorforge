@@ -1,0 +1,28 @@
+{
+  "plugin_id": "knowledge-search",
+  "connector_key": "knowledge-search",
+  "name": "Knowledge Search",
+  "summary": "Search internal documentation with source references.",
+  "category": "Knowledge",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search docs in the caller org.",
+      "scopes": [
+        "docs.read"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_doc",
+      "description": "Read one doc in the caller org.",
+      "scopes": [
+        "docs.read"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  ]
+}
