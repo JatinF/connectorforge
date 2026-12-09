@@ -2,19 +2,9 @@
 
 ConnectorForge is one Python process. The marketplace pages, the developer portal, the admin console, the tool gateway, the audit log, and the evaluation runner are modules in that process. They share one SQLite file. PostgreSQL, Redis, Kubernetes, Terraform, and an OpenTelemetry collector are described below as gates that were not run.
 
-```mermaid
-flowchart LR
-  caller[Caller]
-  catalog[Catalog]
-  gateway[Gateway]
-  policy[Policy]
-  auditlog[Audit log]
-  caller --> catalog
-  caller --> gateway
-  gateway --> policy
-  policy --> catalog
-  gateway --> auditlog
-```
+![ConnectorForge: callers, the developer portal, catalog and admin console, local OAuth, the gateway and connectors, SQLite state and the audit log.](diagrams/sketch-architecture.svg)
+
+![Checks on one tool call: token, install and allowlist, scopes, write approval, and the response screen.](diagrams/sketch-invoke.svg)
 
 A caller is a lab token, an install token from the local code exchange, or the MCP bearer. The catalog stores plugin manifests. The gateway calls an in-process connector only after policy allows it. Policy checks the org install, the allowlist, the tool scope, and, for a write, a single-use approval from a different person in the same org. The audit log stores the outcome for that org.
 

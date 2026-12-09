@@ -10,19 +10,9 @@ Deployment decision: **NO-GO**. Customer cloud is not used. No price is applied.
 
 One Python process serves the catalog, the developer portal, the admin console, tool invoke, and the audit log. State is SQLite. The four connectors are functions in the process, seeded with synthetic rows. A manifest is accepted only when its id is one of those connectors and its tool list matches, including `readOnlyHint`. A write tool must set `destructiveHint`. Arbitrary code is not loaded.
 
-```mermaid
-flowchart LR
-  caller[Caller]
-  catalog[Catalog]
-  gateway[Gateway]
-  policy[Policy]
-  auditlog[Audit log]
-  caller --> catalog
-  caller --> gateway
-  gateway --> policy
-  policy --> catalog
-  gateway --> auditlog
-```
+![ConnectorForge: callers, the developer portal, catalog and admin console, local OAuth, the gateway and connectors, SQLite state and the audit log.](docs/diagrams/sketch-architecture.svg)
+
+![Checks on one tool call: token, install and allowlist, scopes, write approval, and the response screen.](docs/diagrams/sketch-invoke.svg)
 
 The suggested service directories are routes and modules in this process. `docs/architecture.md` maps each directory. PostgreSQL, Redis, Kubernetes, Terraform, and an OpenTelemetry collector were not run. `infra/kubernetes/marketplace.yaml` and `infra/terraform/main.tf` are sketches marked `applied: false`.
 
