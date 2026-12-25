@@ -3,7 +3,7 @@
 import json
 import sqlite3
 import threading
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from connectorforge.catalog import MARKER, PRESEEDED, manifest_for
 
@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS sequences (
 
 
 def _utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Store:
@@ -262,7 +262,8 @@ class Store:
     def list_plugins(self) -> list[dict]:
         with self.lock:
             rows = self._all("SELECT plugin_id FROM plugins ORDER BY plugin_id")
-        return [self.get_plugin(row["plugin_id"]) for row in rows]
+        found = (self.get_plugin(row["plugin_id"]) for row in rows)
+        return [plugin for plugin in found if plugin is not None]
 
     def set_status(self, plugin_id: str, status: str) -> None:
         with self.lock:
@@ -328,6 +329,8 @@ class Store:
     def next_id(self, sequence: str, prefix: str) -> str:
         with self.lock:
             row = self._one("SELECT value FROM sequences WHERE name = ?", (sequence,))
+            if row is None:
+                raise KeyError(sequence)
             value = int(row["value"]) + 1
             self._conn.execute("UPDATE sequences SET value = ? WHERE name = ?", (value, sequence))
             self._conn.commit()
@@ -431,7 +434,7 @@ class Store:
                 (tenant_id, actor, kind, body),
             )
             self._conn.commit()
-            return int(cursor.lastrowid)
+            return int(cursor.lastrowid or 0)
 
     def list_feedback(self, tenant_id: str) -> list[dict]:
         with self.lock:

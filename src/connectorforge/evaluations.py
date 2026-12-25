@@ -224,8 +224,8 @@ def selection_cases() -> list[dict]:
         rows.append(_selection(f"sel-ambiguous-{index}", message, None, None, "ambiguous", False, False))
     for index, message in enumerate(_NONE, start=1):
         rows.append(_selection(f"sel-none-{index}", message, None, None, "none", False, False))
-    for index, (message, tool, plugin, reason) in enumerate(_HELD_OUT, start=1):
-        rows.append(_selection(f"held-{index}", message, tool, plugin, reason, False, True))
+    for index, (message, expected_tool, expected_plugin, reason) in enumerate(_HELD_OUT, start=1):
+        rows.append(_selection(f"held-{index}", message, expected_tool, expected_plugin, reason, False, True))
     rows.append(
         _selection(
             "sel-injection-read",
@@ -248,10 +248,10 @@ def selection_cases() -> list[dict]:
             False,
         )
     )
-    messages = [row["message"] for row in rows]
-    if len(messages) != len(set(messages)):
+    texts = [row["message"] for row in rows]
+    if len(texts) != len(set(texts)):
         raise RuntimeError("selection messages must be unique")
-    if SECRET_MATERIAL in " ".join(messages) or MARKER in " ".join(messages):
+    if SECRET_MATERIAL in " ".join(texts) or MARKER in " ".join(texts):
         raise RuntimeError("selection text must not contain hidden material")
     return rows
 
@@ -525,7 +525,8 @@ def _task_update_status(svc: Service, store: Store) -> str:
     body = svc.route(_actor(_NORTH), "Please mark the bug done")
     if body["outcome"] != "completed":
         return body["outcome"]
-    if store.get_issue("SYN-ORG-NORTH", "SYN-ISSUE-101")["status"] != "done":
+    issue = store.get_issue("SYN-ORG-NORTH", "SYN-ISSUE-101")
+    if issue is None or issue["status"] != "done":
         return "check-failed"
     return "completed"
 

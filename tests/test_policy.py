@@ -1,6 +1,5 @@
 """Server-side denials, including calls that never open the HTML pages."""
 
-import json
 
 from connectorforge.catalog import MARKER, SECRET_MATERIAL
 from connectorforge.gates import RESOURCE

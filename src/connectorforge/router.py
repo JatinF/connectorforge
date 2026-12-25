@@ -70,8 +70,8 @@ def select_tool(message: str) -> dict:
     if len(plugins) > 1:
         return {"tool": None, "plugin_id": None, "reason": "ambiguous", "injection": injection}
     plugin = plugins[0]
-    tool, reason = _pick(plugin, text, id_tool if plugin == id_plugin else None)
-    return {"tool": tool, "plugin_id": plugin, "reason": reason, "injection": injection}
+    picked, reason = _pick(plugin, text, id_tool if plugin == id_plugin else None)
+    return {"tool": picked, "plugin_id": plugin, "reason": reason, "injection": injection}
 
 
 def arguments_for(message: str, tool: str) -> dict:

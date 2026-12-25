@@ -15,7 +15,7 @@ class ConnectorClient:
         return self._json(response)
 
     def install(self, plugin_id: str, scopes: list[str] | None = None) -> dict:
-        body = {"plugin_id": plugin_id}
+        body: dict[str, object] = {"plugin_id": plugin_id}
         if scopes is not None:
             body["scopes"] = scopes
         response = self._client.post("/v1/installations", json=body, headers=self._headers())
